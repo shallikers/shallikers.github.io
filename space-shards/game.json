@@ -1,0 +1,14 @@
+{
+ "name": "SPACE SHARDS",
+ "version": "0.3.0",
+ "status": "released",
+ "blurb": "Rocks, saucers and one small ship. The BBC Micro classic, reborn.",
+ "marquee": "linear-gradient(135deg,#3a1f72,#6a09e6 55%,#3a1f72)",
+ "text": "#ffc21f",
+ "glow": "#ffc21f",
+ "buttons": [
+  "#ffc21f",
+  "#8f78dc"
+ ],
+ "updated": "2026-12-20"
+}

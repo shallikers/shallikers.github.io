@@ -1,0 +1,14 @@
+{
+ "name": "SPACE PROTECTOR",
+ "version": "0.1.0",
+ "status": "in development",
+ "blurb": "Guard the men. Stop the abductions. Planetoid meets Defender.",
+ "marquee": "linear-gradient(135deg,#0d3a5a,#1f7fb0 50%,#2a6b2e)",
+ "text": "#ffc21f",
+ "glow": "#5fd0ff",
+ "buttons": [
+  "#5fd0ff",
+  "#ff5b5b"
+ ],
+ "updated": "2026-12-20"
+}

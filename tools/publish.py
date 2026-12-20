@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Publish parts of the ShalliGames site to GitHub Pages in one commit.
+
+Usage:
+    python3 tools/publish.py SITE_DIR PATH [PATH ...] [-m MESSAGE]
+
+Each PATH is a file or folder inside SITE_DIR, such as `space-salvage` or
+`index.html`. Use `.` for the whole site. For each PATH, the repository is made
+to match the local copy exactly: new and changed files are added, and files that
+are gone locally are deleted. Nothing outside the given paths is touched.
+
+It takes a shallow clone into a scratch folder, mirrors the paths, makes one
+commit and pushes it. GitHub Pages then puts it live within a minute or two.
+"""
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+URL = "https://github.com/shallikers/shallikers.github.io"
+BRANCH = "main"
+
+
+def run(cmd, cwd=None, check=True):
+    res = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if check and res.returncode != 0:
+        sys.exit(f"Failed: {' '.join(cmd)}\n{res.stdout}\n{res.stderr}")
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("site")
+    ap.add_argument("paths", nargs="+")
+    ap.add_argument("-m", "--message", default="Update site")
+    a = ap.parse_args()
+    site = os.path.abspath(a.site)
+
+    work = tempfile.mkdtemp(prefix="site-publish-")
+    repo = os.path.join(work, "repo")
+    run(["git", "clone", "--depth", "1", URL, repo])
+    empty = run(["git", "rev-parse", "HEAD"], cwd=repo, check=False).returncode != 0
+    if empty:
+        run(["git", "checkout", "-b", BRANCH], cwd=repo)
+
+    for rel in a.paths:
+        rel = os.path.normpath(rel)
+        src = os.path.join(site, rel)
+        if not os.path.exists(src):
+            sys.exit(f"Not found: {src}")
+        if rel == ".":
+            for name in os.listdir(repo):
+                if name != ".git":
+                    p = os.path.join(repo, name)
+                    shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+            for name in os.listdir(site):
+                s = os.path.join(site, name)
+                d = os.path.join(repo, name)
+                shutil.copytree(s, d) if os.path.isdir(s) else shutil.copy2(s, d)
+        else:
+            dst = os.path.join(repo, rel)
+            if os.path.isdir(dst):
+                shutil.rmtree(dst)
+            elif os.path.exists(dst):
+                os.remove(dst)
+            os.makedirs(os.path.dirname(dst) or repo, exist_ok=True)
+            shutil.copytree(src, dst) if os.path.isdir(src) else shutil.copy2(src, dst)
+
+    run(["git", "add", "-A"], cwd=repo)
+    if not run(["git", "status", "--porcelain"], cwd=repo).stdout.strip():
+        print("Nothing changed.")
+        return
+    run(["git", "-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com",
+         "commit", "-q", "-m", a.message], cwd=repo)
+    run(["git", "-c", "push.negotiate=true", "push", "-q", "origin", BRANCH], cwd=repo)
+    sha = run(["git", "rev-parse", "--short", "HEAD"], cwd=repo).stdout.strip()
+    print(f"Published commit {sha}.")
+    shutil.rmtree(work, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()
