@@ -107,7 +107,7 @@ function draw(){row.innerHTML=games.map(g=>{const dev=g.status!=="released";cons
   <div class="marquee">${esc(g.name)}</div>
   <div class="body">
    <div class="bezel"><div class="screen"><img src="${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.version)}" alt=""><span class="press">PRESS START</span></div></div>
-   ${dev?`<span class="sticker${g.status==="test"?" test":""}"><b>${g.status==="test"?"TEST BUILD":"INCOMPLETE"}</b></span>`:""}
+   ${dev?`<span class="sticker${g.status==="test"?" test":""}"><b>${g.status==="test"?"TEST BUILD":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE"}</b></span>`:""}
    <div class="panel"><i class="stick"></i><i class="btn" style="--b:${css(b[0])}"></i><i class="btn" style="--b:${css(b[1])}"></i></div>
   </div>
   <div class="door"><span class="slot">PLAY</span><span class="ver">v${esc(g.version)}</span></div>
@@ -115,11 +115,12 @@ function draw(){row.innerHTML=games.map(g=>{const dev=g.status!=="released";cons
  <p class="blurb">${esc(g.blurb)}</p></div>`}).join("")}
 function fit(){const ws=[...row.querySelectorAll(".wrap")];ws.forEach(w=>w.style.zoom="");if(!(innerWidth>innerHeight&&innerHeight<=520)||!ws.length)return;const gap=14,n=ws.length,h=ws[0].getBoundingClientRect().height,top=row.getBoundingClientRect().top;const z=Math.min(1,(innerWidth-24-gap*(n-1))/(n*230),(innerHeight-top-12)/h);ws.forEach(w=>w.style.zoom=z)}
 addEventListener("resize",fit);
+async function getJSON(url){let last;for(let i=0;i<4;i++){try{const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}catch(e){last=e;await new Promise(z=>setTimeout(z,300*(i+1)))}}throw last}
 async function load(){
  try{
-  const list=(await (await fetch("games.json",{cache:"no-store"})).json()).games;
-  const got=await Promise.all(list.map(async id=>{try{const m=await (await fetch(`${id}/game.json`,{cache:"no-store"})).json();return {...m,id}}catch(e){return null}}));
-  games=got.filter(Boolean);draw();requestAnimationFrame(fit);
+  const list=(await getJSON("games.json")).games;
+  games=await Promise.all(list.map(async id=>{try{return {...(await getJSON(`${id}/game.json`)),id}}catch(e){return {id,name:id.replace(/-/g," ").toUpperCase(),version:"?",status:"broken",blurb:"Out of order: "+e.message,marquee:"#333",text:"#999",glow:"#666"}}}));
+  draw();requestAnimationFrame(fit);
   const id=location.hash.slice(1);if(id)play(id,false);
  }catch(e){row.innerHTML='<p class="blurb">The arcade could not load its games. Please try again.</p>'}
 }
@@ -144,7 +145,7 @@ function shut(){
  const last=open;open=null;
  const b=row.querySelector(`[data-id="${last}"]`);b&&b.focus();
 }
-row.addEventListener("click",e=>{const b=e.target.closest(".cab");if(b)play(b.dataset.id,true)});
+row.addEventListener("click",e=>{const b=e.target.closest(".cab");if(b&&games.find(g=>g.id===b.dataset.id)?.status!=="broken")play(b.dataset.id,true)});
 $("close").addEventListener("click",()=>{if(history.length>1&&location.hash==="#"+open)history.back();else{shut();history.replaceState(null,"",location.pathname+location.search)}});
 addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id&&id!==open)play(id,false);else if(!id&&open)shut()});
 
