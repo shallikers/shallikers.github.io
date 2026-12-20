@@ -1,8 +1,8 @@
 {
  "name": "SPACE SALVAGE",
- "version": "0.4.1 test",
+ "version": "0.4.2 test",
  "status": "test",
- "blurb": "Test build: the new look, no shield, red health bar in view, red repair cells.",
+ "blurb": "Test build: the planet wraps round, a lost pod hovers where you dropped it, no shield, red health bar.",
  "marquee": "linear-gradient(180deg,#0f3a40,#061a1e)",
  "text": "#ffc21f",
  "glow": "#5cbeb4",
