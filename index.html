@@ -89,7 +89,7 @@ const css=t=>String(t??"").replace(/[;{}<>"]/g,"");
 function draw(){row.innerHTML=games.map(g=>{const dev=g.status!=="released";const kind=g.status==="test"?"test":g.status==="broken"?"broken":"";const label=g.status==="test"?"TEST BUILD":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE";return `<div class="wrap">
  <button class="cab" data-id="${esc(g.id)}" style="--mq:${css(g.marquee)};--m:${css(g.text)};--glow:${css(g.glow)}" aria-label="Play ${esc(g.name)}${dev?" ("+label.toLowerCase()+")":""}">
   <span class="marquee">${esc(g.name)}</span>
-  <span class="screen">${g.status==="broken"?'<img alt="">':`<img src="${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.version)}" alt="">`}${dev?`<span class="sticker ${kind}"><b>${label}</b></span>`:""}</span>
+  <span class="screen">${g.status==="broken"?'<img alt="">':`<img src="games/${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.version)}" alt="">`}${dev?`<span class="sticker ${kind}"><b>${label}</b></span>`:""}</span>
   <span class="ver">${g.status==="broken"?esc(g.blurb):"v"+esc(g.version)}</span>
  </button></div>`}).join("")}
 function fit(){const ws=[...row.querySelectorAll(".wrap")];ws.forEach(w=>w.style.zoom="");if(!(innerWidth>innerHeight&&innerHeight<=520)||!ws.length)return;const gap=14,n=ws.length,h=ws[0].getBoundingClientRect().height,top=row.getBoundingClientRect().top;const z=Math.min(1,(innerWidth-56-gap*(n-1))/(n*230),(innerHeight-top-12)/h);ws.forEach(w=>w.style.zoom=z)}
@@ -98,7 +98,7 @@ async function getJSON(url){let last;for(let i=0;i<4;i++){try{const r=await fetc
 async function load(){
  try{
   const list=(await getJSON("games.json")).games;
-  games=await Promise.all(list.map(async e0=>{if(typeof e0==="object"&&e0&&e0.id)return e0;const id=e0;try{return {...(await getJSON(`${id}/game.json`)),id}}catch(e){return {id,name:id.replace(/-/g," ").toUpperCase(),version:"?",status:"broken",blurb:"Out of order: "+e.message,marquee:"#333",text:"#999",glow:"#666"}}}));
+  games=await Promise.all(list.map(async e0=>{if(typeof e0==="object"&&e0&&e0.id)return e0;const id=e0;try{return {...(await getJSON(`games/${id}/game.json`)),id}}catch(e){return {id,name:id.replace(/-/g," ").toUpperCase(),version:"?",status:"broken",blurb:"Out of order: "+e.message,marquee:"#333",text:"#999",glow:"#666"}}}));
   draw();requestAnimationFrame(fit);
   const id=location.hash.slice(1);if(id)play(id,false);
  }catch(e){row.innerHTML='<p class="blurb">The arcade could not load its games. Please try again.</p>'}
@@ -113,7 +113,7 @@ function play(id,tryFull){
  if(frame)frame.remove();
  frame=document.createElement("iframe");frame.id="frame";frame.title=g.name;
  frame.allow="fullscreen; autoplay; gamepad";frame.allowFullscreen=true;
- frame.src=`${g.id}/?v=${encodeURIComponent(g.version)}${g.query?"&"+g.query:""}`;
+ frame.src=`games/${g.id}/?v=${encodeURIComponent(g.version)}${g.query?"&"+g.query:""}`;
  frame.addEventListener("load",()=>{try{frame.focus();frame.contentWindow.focus()}catch(e){}});
  player.prepend(frame);
  if(location.hash!=="#"+id)location.hash=id;

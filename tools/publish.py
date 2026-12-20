@@ -4,8 +4,8 @@
 Usage:
     python3 tools/publish.py SITE_DIR PATH [PATH ...] [-m MESSAGE]
 
-Each PATH is a file or folder inside SITE_DIR, such as `space-salvage` or
-`index.html`. Use `.` for the whole site. For each PATH, the repository is made
+Each PATH is a file or folder inside SITE_DIR, such as `games/space-salvage`
+or `index.html`. A PATH missing from SITE_DIR is deleted from the site. Use `.` for the whole site. For each PATH, the repository is made
 to match the local copy exactly: new and changed files are added, and files that
 are gone locally are deleted. Nothing outside the given paths is touched.
 
@@ -39,12 +39,13 @@ def rebuild_index(repo):
     if os.path.exists(path):
         for g in json.load(open(path)).get("games", []):
             order.append(g if isinstance(g, str) else g.get("id"))
-    found = sorted(d for d in os.listdir(repo)
-                   if os.path.isfile(os.path.join(repo, d, "game.json")))
+    base = os.path.join(repo, "games")
+    found = sorted(d for d in os.listdir(base)
+                   if os.path.isfile(os.path.join(base, d, "game.json"))) if os.path.isdir(base) else []
     ids = [i for i in order if i in found] + [i for i in found if i not in order]
     games = []
     for i in ids:
-        meta = json.load(open(os.path.join(repo, i, "game.json")))
+        meta = json.load(open(os.path.join(base, i, "game.json")))
         meta["id"] = i
         games.append(meta)
     with open(path, "w") as f:
@@ -70,7 +71,13 @@ def main():
         rel = os.path.normpath(rel)
         src = os.path.join(site, rel)
         if not os.path.exists(src):
-            sys.exit(f"Not found: {src}")
+            # Gone locally: delete it from the site too.
+            dst = os.path.join(repo, rel)
+            if os.path.isdir(dst):
+                shutil.rmtree(dst)
+            elif os.path.exists(dst):
+                os.remove(dst)
+            continue
         if rel == ".":
             for name in os.listdir(repo):
                 if name != ".git":
