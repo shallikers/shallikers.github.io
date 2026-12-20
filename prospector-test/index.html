@@ -30,5 +30,9 @@
       <div id="start" class="screen" hidden></div>
       <div id="layer" hidden></div>
     </div>
-  </body>
+  <div id="test-tag" role="button" tabindex="0" style="position:fixed;z-index:9999;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);background:#ff7a00;color:#111;font:700 11px/1 system-ui,sans-serif;padding:6px 12px;border-radius:0 0 8px 8px;letter-spacing:.08em;cursor:pointer;white-space:nowrap">TEST BUILD</div>
+<script>{const q=new URLSearchParams(location.search),order=["a","b","c"],cur=order.includes(q.get("phone"))?q.get("phone"):"a",tag=document.getElementById("test-tag");
+tag.textContent="TEST · LAYOUT "+cur.toUpperCase()+" ▸";const go=()=>{q.set("phone",order[(order.indexOf(cur)+1)%3]);location.search=q.toString()};
+tag.addEventListener("click",go);tag.addEventListener("keydown",e=>{if(e.key==="Enter")go()});}</script>
+</body>
 </html>

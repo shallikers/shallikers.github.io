@@ -74,7 +74,10 @@ h1{margin:0;font:italic 700 clamp(40px,8vw,84px)/1.0 "Chakra Petch",sans-serif;c
 .ver{font-size:13px;color:var(--dim)}
 .blurb{position:relative;z-index:1;margin:12px 4px 0;font-size:15px;line-height:1.4;color:var(--dim);text-align:center}
 .wrap{display:flex;flex-direction:column;align-items:center;width:clamp(230px,21vw,280px)}
-@media(max-width:700px){.row{gap:18px 12px}.wrap{width:calc(50% - 6px)}.blurb{font-size:13px}.door{padding:8px 10px 10px}.slot{font-size:13px;padding:5px 12px}.marquee{height:56px}}
+@media(max-width:700px) and (orientation:portrait){.row{gap:18px 12px}.wrap{width:calc(50% - 6px)}.blurb{font-size:13px}.door{padding:8px 10px 10px}.slot{font-size:13px;padding:5px 12px}.marquee{height:56px}}
+@media (orientation:landscape) and (max-height:520px){
+ .hall{padding-top:10px}header{margin-bottom:10px}h1{font-size:30px}.sub{font-size:13px;margin-top:4px;padding:1px 10px}.hint{display:none}
+ .row{flex-wrap:nowrap;gap:14px;padding-bottom:16px}.wrap{width:230px;flex:none}.blurb{display:none}footer{display:none}}
 footer{position:relative;z-index:1;margin-top:auto;padding:18px 16px 26px;text-align:center;font:700 13px/1.4 "Chakra Petch",sans-serif;letter-spacing:.18em;color:#b48a2a}
 </style>
 <section class="row" id="row" aria-label="Arcade cabinets"><p class="blurb">Loading the cabinets…</p></section>
@@ -110,11 +113,13 @@ function draw(){row.innerHTML=games.map(g=>{const dev=g.status!=="released";cons
   <div class="door"><span class="slot">PLAY</span><span class="ver">v${esc(g.version)}</span></div>
  </button>
  <p class="blurb">${esc(g.blurb)}</p></div>`}).join("")}
+function fit(){const ws=[...row.querySelectorAll(".wrap")];ws.forEach(w=>w.style.zoom="");if(!(innerWidth>innerHeight&&innerHeight<=520)||!ws.length)return;const gap=14,n=ws.length,h=ws[0].getBoundingClientRect().height,top=row.getBoundingClientRect().top;const z=Math.min(1,(innerWidth-24-gap*(n-1))/(n*230),(innerHeight-top-12)/h);ws.forEach(w=>w.style.zoom=z)}
+addEventListener("resize",fit);
 async function load(){
  try{
   const list=(await (await fetch("games.json",{cache:"no-store"})).json()).games;
   const got=await Promise.all(list.map(async id=>{try{const m=await (await fetch(`${id}/game.json`,{cache:"no-store"})).json();return {...m,id}}catch(e){return null}}));
-  games=got.filter(Boolean);draw();
+  games=got.filter(Boolean);draw();requestAnimationFrame(fit);
   const id=location.hash.slice(1);if(id)play(id,false);
  }catch(e){row.innerHTML='<p class="blurb">The arcade could not load its games. Please try again.</p>'}
 }
