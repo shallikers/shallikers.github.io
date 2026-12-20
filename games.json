@@ -62,7 +62,7 @@
   },
   {
    "name": "PROSPECTOR",
-   "version": "0.3.1-wip",
+   "version": "0.3.2-wip",
    "status": "test",
    "blurb": "Test build: lunges, clearer hit colours and words, bag buttons first. Hold the phone upright.",
    "marquee": "linear-gradient(135deg,#2b1606,#8f5d10 50%,#2b1606)",
