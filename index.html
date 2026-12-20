@@ -86,7 +86,7 @@ const $=i=>document.getElementById(i);
 const row=$("row"),player=$("player");let frame=null;
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const css=t=>String(t??"").replace(/[;{}<>"]/g,"");
-function draw(){row.innerHTML=games.map(g=>{const dev=g.status!=="released";const kind=g.status==="test"?"test":g.status==="broken"?"broken":"";const label=g.status==="test"?"TEST BUILD":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE";return `<div class="wrap">
+function draw(){row.innerHTML=games.map(g=>{const dev=!["released","playable"].includes(g.status);const kind=g.status==="test"?"test":g.status==="broken"?"broken":"";const label=g.status==="test"?"TEST BUILD":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE";return `<div class="wrap">
  <button class="cab" data-id="${esc(g.id)}" style="--mq:${css(g.marquee)};--m:${css(g.text)};--glow:${css(g.glow)}" aria-label="Play ${esc(g.name)}${dev?" ("+label.toLowerCase()+")":""}">
   <span class="marquee">${esc(g.name)}</span>
   <span class="screen">${g.status==="broken"?'<img alt="">':`<img src="games/${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.version)}" alt="">`}${dev?`<span class="sticker ${kind}"><b>${label}</b></span>`:""}</span>
