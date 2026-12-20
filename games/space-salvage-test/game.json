@@ -1,6 +1,6 @@
 {
  "name": "SPACE SALVAGE",
- "version": "0.4.4 test",
+ "version": "0.4.5 test",
  "status": "test",
  "blurb": "Test build: landing pads are checkpoints, extra ships are found up side passages, and the planet wraps round.",
  "marquee": "linear-gradient(180deg,#0f3a40,#061a1e)",
