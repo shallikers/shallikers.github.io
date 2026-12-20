@@ -1,0 +1,14 @@
+{
+ "name": "SPACE SALVAGE",
+ "version": "0.2.0",
+ "status": "test",
+ "blurb": "Test build: the version being worked on.",
+ "marquee": "repeating-linear-gradient(-45deg,#2a2a2a 0 14px,#3a3a3a 14px 28px)",
+ "text": "#ffc21f",
+ "glow": "#ff9a1f",
+ "buttons": [
+  "#ffc21f",
+  "#2aa8e0"
+ ],
+ "updated": "2026-12-20"
+}

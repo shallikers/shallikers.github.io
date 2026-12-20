@@ -56,15 +56,21 @@ h1{margin:0;font:italic 700 clamp(40px,8vw,84px)/1.0 "Chakra Petch",sans-serif;c
 .sticker b{display:block;padding:3px 6px;background:#ffd400;color:#111;font:700 clamp(8px,4.6cqi,13px)/1 "Chakra Petch",sans-serif;letter-spacing:.1em}
 .sticker.test b{background:#ff7a00}.sticker.broken b{background:#ff5b5b}
 .ver{margin:8px 0 10px;font-size:clamp(11px,5.5cqi,13px);color:#b9acdf}
+.divider{position:relative;z-index:1;display:flex;align-items:center;gap:14px;width:100%;max-width:1240px;margin:6px 0 22px;color:#ff7a00;font:700 13px/1 "Chakra Petch",sans-serif;letter-spacing:.35em}
+.divider::before,.divider::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#ff7a00 30%,#ff7a00 70%,transparent);box-shadow:0 0 8px #ff7a0088}
+.divider[hidden]{display:none}
+#row{padding-bottom:28px}
 .blurb{position:relative;z-index:1;margin:12px 4px 0;font-size:15px;line-height:1.4;color:var(--dim);text-align:center}
 .wrap{display:flex;flex-direction:column;align-items:center;width:clamp(200px,17vw,260px)}
 @media(max-width:700px) and (orientation:portrait){.row{gap:18px 12px}.wrap{width:calc(50% - 6px)}}
 @media (orientation:landscape) and (max-height:520px){
  .hall{padding-top:10px}header{margin-bottom:10px}h1{font-size:30px}.sub{font-size:13px;margin-top:4px;padding:1px 10px}.hint{display:none}
- .row{flex-wrap:nowrap;gap:14px;padding-bottom:16px}.wrap{width:230px;flex:none}.blurb{display:none}footer{display:none}}
+ .row{flex-wrap:nowrap;gap:14px;padding-bottom:8px}#row{padding-bottom:8px}.divider{margin:2px 0 8px;font-size:11px}.wrap{width:230px;flex:none}.blurb{display:none}footer{display:none}}
 footer{position:relative;z-index:1;margin-top:auto;padding:18px 16px 26px;text-align:center;font:700 13px/1.4 "Chakra Petch",sans-serif;letter-spacing:.18em;color:#b48a2a}
 </style>
-<section class="row" id="row" aria-label="Arcade cabinets"><p class="blurb">Loading the cabinets…</p></section>
+<section class="row" id="row" aria-label="Games"><p class="blurb">Loading the cabinets…</p></section>
+<div class="divider" id="divider" hidden><span>IN TEST</span></div>
+<section class="row" id="testrow" aria-label="Test builds"></section>
 <footer>SHALLIGAMES · POWERED BY AI</footer>
 </main>
 
@@ -86,13 +92,14 @@ const $=i=>document.getElementById(i);
 const row=$("row"),player=$("player");let frame=null;
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const css=t=>String(t??"").replace(/[;{}<>"]/g,"");
-function draw(){row.innerHTML=games.map(g=>{const dev=!["released","playable"].includes(g.status);const kind=g.status==="test"?"test":g.status==="broken"?"broken":"";const label=g.status==="test"?"TEST BUILD":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE";return `<div class="wrap">
+function cab(g){const dev=!["released","playable"].includes(g.status);const kind=g.status==="test"?"test":g.status==="broken"?"broken":"";const label=g.status==="test"?"TEST BUILD":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE";return `<div class="wrap">
  <button class="cab" data-id="${esc(g.id)}" style="--mq:${css(g.marquee)};--m:${css(g.text)};--glow:${css(g.glow)}" aria-label="Play ${esc(g.name)}${dev?" ("+label.toLowerCase()+")":""}">
   <span class="marquee">${esc(g.name)}</span>
   <span class="screen">${g.status==="broken"?'<img alt="">':`<img src="games/${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.version)}" alt="">`}${dev?`<span class="sticker ${kind}"><b>${label}</b></span>`:""}</span>
   <span class="ver">${g.status==="broken"?esc(g.blurb):"v"+esc(g.version)}</span>
- </button></div>`}).join("")}
-function fit(){const ws=[...row.querySelectorAll(".wrap")];ws.forEach(w=>w.style.zoom="");if(!(innerWidth>innerHeight&&innerHeight<=520)||!ws.length)return;const gap=14,n=ws.length,h=ws[0].getBoundingClientRect().height,top=row.getBoundingClientRect().top;const z=Math.min(1,(innerWidth-56-gap*(n-1))/(n*230),(innerHeight-top-12)/h);ws.forEach(w=>w.style.zoom=z)}
+ </button></div>`}
+function draw(){const main=games.filter(g=>g.status!=="test"),test=games.filter(g=>g.status==="test").sort((a,b)=>main.findIndex(m=>m.id===a.id.replace(/-test$/,""))-main.findIndex(m=>m.id===b.id.replace(/-test$/,"")));row.innerHTML=main.map(cab).join("");$("testrow").innerHTML=test.map(cab).join("");$("divider").hidden=!test.length}
+function fit(){const rows=[row,$("testrow")].filter(r=>r.children.length);const ws=[...document.querySelectorAll(".wrap")];ws.forEach(w=>w.style.zoom="");if(!(innerWidth>innerHeight&&innerHeight<=520)||!ws.length)return;const gap=14,n=Math.max(...rows.map(r=>r.children.length)),h=ws[0].getBoundingClientRect().height,top=row.getBoundingClientRect().top,extra=rows.length>1?$("divider").getBoundingClientRect().height+40:0;const z=Math.min(1,(innerWidth-56-gap*(n-1))/(n*230),(innerHeight-top-12-extra)/(h*rows.length));ws.forEach(w=>w.style.zoom=z)}
 addEventListener("resize",fit);
 async function getJSON(url){let last;for(let i=0;i<4;i++){try{const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}catch(e){last=e;await new Promise(z=>setTimeout(z,300*(i+1)))}}throw last}
 async function load(){
@@ -124,7 +131,7 @@ function shut(){
  const last=open;open=null;
  const b=row.querySelector(`[data-id="${last}"]`);b&&b.focus();
 }
-row.addEventListener("click",e=>{const b=e.target.closest(".cab");if(b&&games.find(g=>g.id===b.dataset.id)?.status!=="broken")play(b.dataset.id,true)});
+const onCab=e=>{const b=e.target.closest(".cab");if(b&&games.find(g=>g.id===b.dataset.id)?.status!=="broken")play(b.dataset.id,true)};row.addEventListener("click",onCab);$("testrow").addEventListener("click",onCab);
 $("close").addEventListener("click",()=>{if(history.length>1&&location.hash==="#"+open)history.back();else{shut();history.replaceState(null,"",location.pathname+location.search)}});
 addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id&&id!==open)play(id,false);else if(!id&&open)shut()});
 
