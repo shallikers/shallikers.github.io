@@ -46,35 +46,19 @@ h1{margin:0;font:italic 700 clamp(40px,8vw,84px)/1.0 "Chakra Petch",sans-serif;c
 
 <style>
 .row{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(20px,3vw,36px);width:100%;max-width:1240px;padding-bottom:60px}
-.cab{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;width:100%;container-type:inline-size;--m:var(--gold);--glow:#ffc21f;
- filter:drop-shadow(0 24px 30px #000c);transition:transform .2s}
-.cab:hover,.cab:focus-visible{transform:translateY(-6px)}
-.cab:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:12px}
-.marquee{position:relative;height:74px;display:grid;place-items:center;border-radius:12px 12px 0 0;border:4px solid #1a0d3a;border-bottom:0;
- background:linear-gradient(#0000,#0006),var(--mq);font:italic 700 clamp(12px,7.6cqi,25px)/1 "Chakra Petch",sans-serif;white-space:nowrap;letter-spacing:.06em;color:var(--m);
- text-shadow:.06em .06em 0 #000a,0 0 14px var(--glow);box-shadow:inset 0 0 26px #fff3,0 0 30px color-mix(in srgb,var(--glow) 45%,transparent)}
-.body{position:relative;padding:16px 16px 0;background:linear-gradient(90deg,var(--gold) 0 5px,#241150 5px,#1b0c3f 50%,#241150 calc(100% - 5px),var(--gold) 0)}
-.bezel{position:relative;padding:12px;border-radius:10px;background:#07030f;box-shadow:inset 0 0 0 2px #3c2a78,inset 0 6px 14px #000}
-.screen{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#000;box-shadow:0 0 22px color-mix(in srgb,var(--glow) 35%,transparent)}
-.screen img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s,filter .4s;filter:saturate(1.1)}
-.cab:hover .screen img{transform:scale(1.04)}
-.screen::after{content:"";position:absolute;inset:0;pointer-events:none;
- background:repeating-linear-gradient(0deg,#0000 0 2px,#0004 2px 3px),radial-gradient(ellipse at 50% 40%,#fff1 0,#0000 50%,#0007 100%)}
-.press{position:absolute;left:0;right:0;bottom:8px;z-index:1;text-align:center;font:700 13px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;color:#fff;text-shadow:0 0 6px var(--glow),0 2px 2px #000;animation:blink 1.4s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-.sticker{position:absolute;z-index:2;top:20px;right:-12px;transform:rotate(9deg);padding:4px 5px;background:repeating-linear-gradient(-45deg,#111 0 8px,#ffd400 8px 16px);border-radius:3px;box-shadow:3px 4px 6px #0009}
-.sticker b{display:block;padding:5px 10px;background:#ffd400;color:#111;font:700 clamp(10px,5.4cqi,15px)/1 "Chakra Petch",sans-serif;letter-spacing:.12em}
-.sticker.test{background:repeating-linear-gradient(-45deg,#111 0 8px,#ff7a00 8px 16px)}.sticker.test b{background:#ff7a00}
-.panel{position:relative;height:62px;margin:16px -16px 0;background:linear-gradient(#3a2577,#20104a);border-top:3px solid #4d3494;
- transform:perspective(300px) rotateX(28deg);transform-origin:50% 0;display:flex;align-items:center;justify-content:center;gap:22px}
-.stick{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8,var(--gold2) 30%,#c76d0e 75%,var(--rust));box-shadow:0 0 0 7px #0d0620,0 3px 0 7px #000}
-.btn{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--b) 40%,#0008);box-shadow:0 3px 0 #000}
-.door{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 16px 16px;background:linear-gradient(90deg,var(--gold) 0 5px,#160935 5px,#120729 50%,#160935 calc(100% - 5px),var(--gold) 0);border-radius:0 0 6px 6px}
-.slot{padding:6px 20px;border-radius:4px;background:#0a0416;border:2px solid #4d3494;font:700 16px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;color:var(--gold);text-shadow:0 0 8px #ffc21f88}
-.ver{font-size:13px;color:var(--dim)}
+.cab{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;width:100%;container-type:inline-size;--m:var(--gold);--glow:#ffc21f;border-radius:10px;background:linear-gradient(#22104c,#140830);border:1px solid #4d3494;box-shadow:0 14px 24px #0009;transition:transform .2s,box-shadow .2s}
+.cab:hover,.cab:focus-visible{transform:translateY(-4px);box-shadow:0 18px 28px #000b,0 0 18px color-mix(in srgb,var(--glow) 40%,transparent)}
+.cab:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.marquee{width:100%;height:clamp(32px,17cqi,46px);display:grid;place-items:center;border-radius:9px 9px 0 0;background:var(--mq);font:italic 700 clamp(11px,7cqi,18px)/1 "Chakra Petch",sans-serif;white-space:nowrap;letter-spacing:.04em;color:var(--m);text-shadow:1px 1px 0 #000a,0 0 10px var(--glow)}
+.screen{position:relative;width:calc(100% - 20px);margin-top:10px}
+.screen img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:3px solid #07030f;box-sizing:border-box;background:#000}
+.sticker{position:absolute;z-index:2;top:-7px;right:-7px;transform:rotate(8deg);padding:0;border:2px solid #111;border-radius:2px;box-shadow:2px 3px 5px #0009}
+.sticker b{display:block;padding:3px 6px;background:#ffd400;color:#111;font:700 clamp(8px,4.6cqi,13px)/1 "Chakra Petch",sans-serif;letter-spacing:.1em}
+.sticker.test b{background:#ff7a00}.sticker.broken b{background:#ff5b5b}
+.ver{margin:8px 0 10px;font-size:clamp(11px,5.5cqi,13px);color:#b9acdf}
 .blurb{position:relative;z-index:1;margin:12px 4px 0;font-size:15px;line-height:1.4;color:var(--dim);text-align:center}
-.wrap{display:flex;flex-direction:column;align-items:center;width:clamp(230px,21vw,280px)}
-@media(max-width:700px) and (orientation:portrait){.row{gap:18px 12px}.wrap{width:calc(50% - 6px)}.blurb{font-size:13px}.door{padding:8px 10px 10px}.slot{font-size:13px;padding:5px 12px}.marquee{height:56px}}
+.wrap{display:flex;flex-direction:column;align-items:center;width:clamp(200px,17vw,260px)}
+@media(max-width:700px) and (orientation:portrait){.row{gap:18px 12px}.wrap{width:calc(50% - 6px)}}
 @media (orientation:landscape) and (max-height:520px){
  .hall{padding-top:10px}header{margin-bottom:10px}h1{font-size:30px}.sub{font-size:13px;margin-top:4px;padding:1px 10px}.hint{display:none}
  .row{flex-wrap:nowrap;gap:14px;padding-bottom:16px}.wrap{width:230px;flex:none}.blurb{display:none}footer{display:none}}
@@ -102,18 +86,13 @@ const $=i=>document.getElementById(i);
 const row=$("row"),player=$("player");let frame=null;
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const css=t=>String(t??"").replace(/[;{}<>"]/g,"");
-function draw(){row.innerHTML=games.map(g=>{const dev=g.status!=="released";const b=g.buttons||["#ffc21f","#8f78dc"];return `<div class="wrap">
- <button class="cab" data-id="${esc(g.id)}" style="--mq:${css(g.marquee)};--m:${css(g.text)};--glow:${css(g.glow)}" aria-label="Play ${esc(g.name)}${dev?(g.status==="test"?" (test build)":" (incomplete)"):""}">
-  <div class="marquee">${esc(g.name)}</div>
-  <div class="body">
-   <div class="bezel"><div class="screen"><img src="${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.version)}" alt=""><span class="press">PRESS START</span></div></div>
-   ${dev?`<span class="sticker${g.status==="test"?" test":""}"><b>${g.status==="test"?"TEST BUILD":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE"}</b></span>`:""}
-   <div class="panel"><i class="stick"></i><i class="btn" style="--b:${css(b[0])}"></i><i class="btn" style="--b:${css(b[1])}"></i></div>
-  </div>
-  <div class="door"><span class="slot">PLAY</span><span class="ver">v${esc(g.version)}</span></div>
- </button>
- <p class="blurb">${esc(g.blurb)}</p></div>`}).join("")}
-function fit(){const ws=[...row.querySelectorAll(".wrap")];ws.forEach(w=>w.style.zoom="");if(!(innerWidth>innerHeight&&innerHeight<=520)||!ws.length)return;const gap=14,n=ws.length,h=ws[0].getBoundingClientRect().height,top=row.getBoundingClientRect().top;const z=Math.min(1,(innerWidth-24-gap*(n-1))/(n*230),(innerHeight-top-12)/h);ws.forEach(w=>w.style.zoom=z)}
+function draw(){row.innerHTML=games.map(g=>{const dev=g.status!=="released";const kind=g.status==="test"?"test":g.status==="broken"?"broken":"";const label=g.status==="test"?"TEST BUILD":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE";return `<div class="wrap">
+ <button class="cab" data-id="${esc(g.id)}" style="--mq:${css(g.marquee)};--m:${css(g.text)};--glow:${css(g.glow)}" aria-label="Play ${esc(g.name)}${dev?" ("+label.toLowerCase()+")":""}">
+  <span class="marquee">${esc(g.name)}</span>
+  <span class="screen">${g.status==="broken"?'<img alt="">':`<img src="${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.version)}" alt="">`}${dev?`<span class="sticker ${kind}"><b>${label}</b></span>`:""}</span>
+  <span class="ver">${g.status==="broken"?esc(g.blurb):"v"+esc(g.version)}</span>
+ </button></div>`}).join("")}
+function fit(){const ws=[...row.querySelectorAll(".wrap")];ws.forEach(w=>w.style.zoom="");if(!(innerWidth>innerHeight&&innerHeight<=520)||!ws.length)return;const gap=14,n=ws.length,h=ws[0].getBoundingClientRect().height,top=row.getBoundingClientRect().top;const z=Math.min(1,(innerWidth-56-gap*(n-1))/(n*230),(innerHeight-top-12)/h);ws.forEach(w=>w.style.zoom=z)}
 addEventListener("resize",fit);
 async function getJSON(url){let last;for(let i=0;i<4;i++){try{const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}catch(e){last=e;await new Promise(z=>setTimeout(z,300*(i+1)))}}throw last}
 async function load(){
