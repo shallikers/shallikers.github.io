@@ -1,8 +1,8 @@
 {
  "name": "PROSPECTOR",
- "version": "0.2.0",
+ "version": "0.2.1",
  "status": "test",
- "blurb": "Test build: one screen for Bag, Character and Journal, nine buttons, clearer fog. Hold the phone upright.",
+ "blurb": "Test build: Bag, Character, Journal and Messages tabs, nine buttons, clearer fog, slower digging gnomes. Hold the phone upright.",
  "marquee": "linear-gradient(135deg,#2b1606,#8f5d10 50%,#2b1606)",
  "text": "#ffd54a",
  "glow": "#ffa640",
