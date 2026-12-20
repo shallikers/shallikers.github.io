@@ -98,7 +98,7 @@ async function getJSON(url){let last;for(let i=0;i<4;i++){try{const r=await fetc
 async function load(){
  try{
   const list=(await getJSON("games.json")).games;
-  games=await Promise.all(list.map(async id=>{try{return {...(await getJSON(`${id}/game.json`)),id}}catch(e){return {id,name:id.replace(/-/g," ").toUpperCase(),version:"?",status:"broken",blurb:"Out of order: "+e.message,marquee:"#333",text:"#999",glow:"#666"}}}));
+  games=await Promise.all(list.map(async e0=>{if(typeof e0==="object"&&e0&&e0.id)return e0;const id=e0;try{return {...(await getJSON(`${id}/game.json`)),id}}catch(e){return {id,name:id.replace(/-/g," ").toUpperCase(),version:"?",status:"broken",blurb:"Out of order: "+e.message,marquee:"#333",text:"#999",glow:"#666"}}}));
   draw();requestAnimationFrame(fit);
   const id=location.hash.slice(1);if(id)play(id,false);
  }catch(e){row.innerHTML='<p class="blurb">The arcade could not load its games. Please try again.</p>'}

@@ -30,6 +30,27 @@ def run(cmd, cwd=None, check=True):
     return res
 
 
+def rebuild_index(repo):
+    """games.json holds every game's label, so the arcade needs one request.
+    Order comes from the existing games.json; new game folders go last."""
+    import json
+    path = os.path.join(repo, "games.json")
+    order = []
+    if os.path.exists(path):
+        for g in json.load(open(path)).get("games", []):
+            order.append(g if isinstance(g, str) else g.get("id"))
+    found = sorted(d for d in os.listdir(repo)
+                   if os.path.isfile(os.path.join(repo, d, "game.json")))
+    ids = [i for i in order if i in found] + [i for i in found if i not in order]
+    games = []
+    for i in ids:
+        meta = json.load(open(os.path.join(repo, i, "game.json")))
+        meta["id"] = i
+        games.append(meta)
+    with open(path, "w") as f:
+        json.dump({"games": games}, f, indent=1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("site")
@@ -68,6 +89,7 @@ def main():
             os.makedirs(os.path.dirname(dst) or repo, exist_ok=True)
             shutil.copytree(src, dst) if os.path.isdir(src) else shutil.copy2(src, dst)
 
+    rebuild_index(repo)
     run(["git", "add", "-A"], cwd=repo)
     if not run(["git", "status", "--porcelain"], cwd=repo).stdout.strip():
         print("Nothing changed.")

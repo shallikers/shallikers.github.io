@@ -1,9 +1,80 @@
 {
  "games": [
-  "space-shards",
-  "space-protector",
-  "space-salvage",
-  "prospector",
-  "prospector-test"
+  {
+   "name": "SPACE SHARDS",
+   "version": "0.3.0",
+   "status": "released",
+   "blurb": "Rocks, saucers and one small ship. The BBC Micro classic, reborn.",
+   "marquee": "linear-gradient(135deg,#3a1f72,#6a09e6 55%,#3a1f72)",
+   "text": "#ffc21f",
+   "glow": "#ffc21f",
+   "buttons": [
+    "#ffc21f",
+    "#8f78dc"
+   ],
+   "updated": "2026-12-20",
+   "id": "space-shards"
+  },
+  {
+   "name": "SPACE PROTECTOR",
+   "version": "0.1.0",
+   "status": "in development",
+   "blurb": "Guard the men. Stop the abductions. Planetoid meets Defender.",
+   "marquee": "linear-gradient(135deg,#0d3a5a,#1f7fb0 50%,#2a6b2e)",
+   "text": "#ffc21f",
+   "glow": "#5fd0ff",
+   "buttons": [
+    "#5fd0ff",
+    "#ff5b5b"
+   ],
+   "updated": "2026-12-20",
+   "id": "space-protector"
+  },
+  {
+   "name": "SPACE SALVAGE",
+   "version": "0.2.0",
+   "status": "in development",
+   "blurb": "Tow the pod out of the caves before the reactor blows. A Thrust homage.",
+   "marquee": "repeating-linear-gradient(-45deg,#2a2a2a 0 14px,#3a3a3a 14px 28px)",
+   "text": "#ffc21f",
+   "glow": "#ff9a1f",
+   "buttons": [
+    "#ffc21f",
+    "#2aa8e0"
+   ],
+   "updated": "2026-12-20",
+   "id": "space-salvage"
+  },
+  {
+   "name": "PROSPECTOR",
+   "version": "0.1.0",
+   "status": "in development",
+   "blurb": "Dig for gems. Fetch the Amulet of Yoblled. Get rich, or die trying.",
+   "marquee": "linear-gradient(135deg,#2b1606,#8f5d10 50%,#2b1606)",
+   "text": "#ffd54a",
+   "glow": "#ffa640",
+   "buttons": [
+    "#ffa640",
+    "#7fffff"
+   ],
+   "updated": "2026-12-20",
+   "id": "prospector"
+  },
+  {
+   "name": "PROSPECTOR TEST",
+   "version": "0.1.0-phone",
+   "status": "test",
+   "blurb": "Test build: smaller phone controls, layout B. Hold the phone upright.",
+   "marquee": "linear-gradient(135deg,#2b1606,#8f5d10 50%,#2b1606)",
+   "text": "#ffd54a",
+   "glow": "#ffa640",
+   "buttons": [
+    "#ffa640",
+    "#7fffff"
+   ],
+   "updated": "2026-12-20",
+   "query": "phone=b",
+   "id": "prospector-test"
+  }
  ]
 }
