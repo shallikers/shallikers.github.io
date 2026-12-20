@@ -62,9 +62,9 @@
   },
   {
    "name": "PROSPECTOR",
-   "version": "0.2.1",
+   "version": "0.2.2-wip",
    "status": "test",
-   "blurb": "Test build: Bag, Character, Journal and Messages tabs, nine buttons, clearer fog, slower digging gnomes. Hold the phone upright.",
+   "blurb": "Test build: hits, criticals and kills shown on the map, phone vibration, plus the tabbed bag. Hold the phone upright.",
    "marquee": "linear-gradient(135deg,#2b1606,#8f5d10 50%,#2b1606)",
    "text": "#ffd54a",
    "glow": "#ffa640",
