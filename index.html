@@ -51,7 +51,7 @@ h1{margin:0;font:italic 700 clamp(40px,8vw,84px)/1.0 "Chakra Petch",sans-serif;c
 .cab:hover,.cab:focus-visible{transform:translateY(-6px)}
 .cab:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:12px}
 .marquee{position:relative;height:74px;display:grid;place-items:center;border-radius:12px 12px 0 0;border:4px solid #1a0d3a;border-bottom:0;
- background:linear-gradient(#0000,#0006),var(--mq);font:italic 700 clamp(18px,8cqi,25px)/1 "Chakra Petch",sans-serif;white-space:nowrap;letter-spacing:.06em;color:var(--m);
+ background:linear-gradient(#0000,#0006),var(--mq);font:italic 700 clamp(12px,7.6cqi,25px)/1 "Chakra Petch",sans-serif;white-space:nowrap;letter-spacing:.06em;color:var(--m);
  text-shadow:.06em .06em 0 #000a,0 0 14px var(--glow);box-shadow:inset 0 0 26px #fff3,0 0 30px color-mix(in srgb,var(--glow) 45%,transparent)}
 .body{position:relative;padding:16px 16px 0;background:linear-gradient(90deg,var(--gold) 0 5px,#241150 5px,#1b0c3f 50%,#241150 calc(100% - 5px),var(--gold) 0)}
 .bezel{position:relative;padding:12px;border-radius:10px;background:#07030f;box-shadow:inset 0 0 0 2px #3c2a78,inset 0 6px 14px #000}
@@ -63,7 +63,8 @@ h1{margin:0;font:italic 700 clamp(40px,8vw,84px)/1.0 "Chakra Petch",sans-serif;c
 .press{position:absolute;left:0;right:0;bottom:8px;z-index:1;text-align:center;font:700 13px/1 "Chakra Petch",sans-serif;letter-spacing:.2em;color:#fff;text-shadow:0 0 6px var(--glow),0 2px 2px #000;animation:blink 1.4s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
 .sticker{position:absolute;z-index:2;top:20px;right:-12px;transform:rotate(9deg);padding:4px 5px;background:repeating-linear-gradient(-45deg,#111 0 8px,#ffd400 8px 16px);border-radius:3px;box-shadow:3px 4px 6px #0009}
-.sticker b{display:block;padding:5px 10px;background:#ffd400;color:#111;font:700 15px/1 "Chakra Petch",sans-serif;letter-spacing:.12em}
+.sticker b{display:block;padding:5px 10px;background:#ffd400;color:#111;font:700 clamp(10px,5.4cqi,15px)/1 "Chakra Petch",sans-serif;letter-spacing:.12em}
+.sticker.test{background:repeating-linear-gradient(-45deg,#111 0 8px,#ff7a00 8px 16px)}.sticker.test b{background:#ff7a00}
 .panel{position:relative;height:62px;margin:16px -16px 0;background:linear-gradient(#3a2577,#20104a);border-top:3px solid #4d3494;
  transform:perspective(300px) rotateX(28deg);transform-origin:50% 0;display:flex;align-items:center;justify-content:center;gap:22px}
 .stick{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8,var(--gold2) 30%,#c76d0e 75%,var(--rust));box-shadow:0 0 0 7px #0d0620,0 3px 0 7px #000}
@@ -73,7 +74,7 @@ h1{margin:0;font:italic 700 clamp(40px,8vw,84px)/1.0 "Chakra Petch",sans-serif;c
 .ver{font-size:13px;color:var(--dim)}
 .blurb{position:relative;z-index:1;margin:12px 4px 0;font-size:15px;line-height:1.4;color:var(--dim);text-align:center}
 .wrap{display:flex;flex-direction:column;align-items:center;width:clamp(230px,21vw,280px)}
-@media(max-width:700px){.wrap{width:min(330px,86vw)}}
+@media(max-width:700px){.row{gap:18px 12px}.wrap{width:calc(50% - 6px)}.blurb{font-size:13px}.door{padding:8px 10px 10px}.slot{font-size:13px;padding:5px 12px}.marquee{height:56px}}
 footer{position:relative;z-index:1;margin-top:auto;padding:18px 16px 26px;text-align:center;font:700 13px/1.4 "Chakra Petch",sans-serif;letter-spacing:.18em;color:#b48a2a}
 </style>
 <section class="row" id="row" aria-label="Arcade cabinets"><p class="blurb">Loading the cabinets…</p></section>
@@ -99,11 +100,11 @@ const row=$("row"),player=$("player");let frame=null;
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const css=t=>String(t??"").replace(/[;{}<>"]/g,"");
 function draw(){row.innerHTML=games.map(g=>{const dev=g.status!=="released";const b=g.buttons||["#ffc21f","#8f78dc"];return `<div class="wrap">
- <button class="cab" data-id="${esc(g.id)}" style="--mq:${css(g.marquee)};--m:${css(g.text)};--glow:${css(g.glow)}" aria-label="Play ${esc(g.name)}${dev?" (incomplete)":""}">
+ <button class="cab" data-id="${esc(g.id)}" style="--mq:${css(g.marquee)};--m:${css(g.text)};--glow:${css(g.glow)}" aria-label="Play ${esc(g.name)}${dev?(g.status==="test"?" (test build)":" (incomplete)"):""}">
   <div class="marquee">${esc(g.name)}</div>
   <div class="body">
    <div class="bezel"><div class="screen"><img src="${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.version)}" alt=""><span class="press">PRESS START</span></div></div>
-   ${dev?'<span class="sticker"><b>INCOMPLETE</b></span>':""}
+   ${dev?`<span class="sticker${g.status==="test"?" test":""}"><b>${g.status==="test"?"TEST BUILD":"INCOMPLETE"}</b></span>`:""}
    <div class="panel"><i class="stick"></i><i class="btn" style="--b:${css(b[0])}"></i><i class="btn" style="--b:${css(b[1])}"></i></div>
   </div>
   <div class="door"><span class="slot">PLAY</span><span class="ver">v${esc(g.version)}</span></div>
@@ -127,7 +128,7 @@ function play(id,tryFull){
  if(frame)frame.remove();
  frame=document.createElement("iframe");frame.id="frame";frame.title=g.name;
  frame.allow="fullscreen; autoplay; gamepad";frame.allowFullscreen=true;
- frame.src=`${g.id}/?v=${encodeURIComponent(g.version)}`;
+ frame.src=`${g.id}/?v=${encodeURIComponent(g.version)}${g.query?"&"+g.query:""}`;
  frame.addEventListener("load",()=>{try{frame.focus();frame.contentWindow.focus()}catch(e){}});
  player.prepend(frame);
  if(location.hash!=="#"+id)location.hash=id;

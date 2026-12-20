@@ -3,6 +3,7 @@
   "space-shards",
   "space-protector",
   "space-salvage",
-  "prospector"
+  "prospector",
+  "prospector-test"
  ]
 }
