@@ -92,9 +92,9 @@
   },
   {
    "name": "SPACE SALVAGE",
-   "version": "0.3.1 test",
+   "version": "0.4.0 test",
    "status": "test",
-   "blurb": "Test build: the new look, in progress. Teal cockpit, planet skies and distant ranges.",
+   "blurb": "Test build: the new look. Teal cockpit, planet skies, parallax, Protector explosions, new music.",
    "marquee": "linear-gradient(180deg,#0f3a40,#061a1e)",
    "text": "#ffc21f",
    "glow": "#5cbeb4",
