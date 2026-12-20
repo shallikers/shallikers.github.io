@@ -32,7 +32,7 @@
   },
   {
    "name": "SPACE SALVAGE",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "status": "playable",
    "blurb": "Tow the pod out of the caves before the reactor blows. A Thrust homage.",
    "marquee": "repeating-linear-gradient(-45deg,#2a2a2a 0 14px,#3a3a3a 14px 28px)",
