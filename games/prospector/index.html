@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#05030c" />
     <title>Prospector</title>
-    <script type="module" crossorigin src="./assets/main-BXYEWUGy.js"></script>
+    <script type="module" crossorigin src="./assets/main-BEU-r06n.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/pathfinding-M0Lq-qfr.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-BYXRi1IS.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-Dm1r_SwR.css">
   </head>
   <body>
     <div id="game" data-screen="start">
@@ -17,17 +17,19 @@
           <div id="score" class="frame-letters"></div>
           <div id="depth" class="frame-letters"></div>
           <div id="map-foot"></div>
+          <div id="conditions" aria-live="polite"></div>
           <div id="hover-line" aria-live="off"></div>
           <div id="prompt" hidden></div>
         </div>
       </main>
       <section id="console" aria-label="Console">
-        <div id="status" class="plate"></div>
+        <button type="button" id="status" class="plate" title="Open the character"></button>
         <div id="log" class="plate" aria-live="polite"><ol id="messages"></ol></div>
         <div id="actions" class="plate keys"></div>
         <div id="pad" class="plate keys"></div>
       </section>
       <div id="start" class="screen" hidden></div>
+      <div id="floats" aria-hidden="true"></div>
       <div id="layer" hidden></div>
     </div>
   </body>
