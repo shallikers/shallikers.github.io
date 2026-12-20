@@ -1,8 +1,8 @@
 {
  "name": "SPACE SALVAGE",
- "version": "0.4.0 test",
+ "version": "0.4.1 test",
  "status": "test",
- "blurb": "Test build: the new look. Teal cockpit, planet skies, parallax, Protector explosions, new music.",
+ "blurb": "Test build: the new look, no shield, red health bar in view, red repair cells.",
  "marquee": "linear-gradient(180deg,#0f3a40,#061a1e)",
  "text": "#ffc21f",
  "glow": "#5cbeb4",
