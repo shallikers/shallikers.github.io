@@ -113,10 +113,10 @@
    "picture": "093bd12ea6"
   },
   {
-   "name": "PROSPECTOR",
+   "name": "PROSPECTOR 3D",
    "version": "0.4.3",
    "status": "test",
-   "blurb": "Test build 0.4.3: monsters drawn as pictures, and a 3D view. Choose MAP 3D in Options. Hold the phone upright.",
+   "blurb": "The 3D view on trial: choose MAP 3D in Options. Stand-in figures until the real ones are made.",
    "marquee": "linear-gradient(135deg,#2b1606,#8f5d10 50%,#2b1606)",
    "text": "#ffd54a",
    "glow": "#ffa640",
@@ -175,6 +175,22 @@
    "updated": "2026-12-21",
    "id": "panic-station-test",
    "picture": "1c9a405825"
+  },
+  {
+   "name": "PROSPECTOR CLASSIC",
+   "version": "0.5.1",
+   "status": "test",
+   "blurb": "Test build: the version of Prospector Classic being worked on.",
+   "marquee": "linear-gradient(135deg,#1a1208,#5c4512 50%,#1a1208)",
+   "text": "#ffd54a",
+   "glow": "#ffa640",
+   "buttons": [
+    "#ffa640",
+    "#7fffff"
+   ],
+   "updated": "2026-12-21",
+   "id": "prospector-classic-test",
+   "picture": "0b90a3d0f5"
   }
  ]
 }
