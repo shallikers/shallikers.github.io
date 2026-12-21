@@ -32,9 +32,9 @@
   },
   {
    "name": "SPACE SALVAGE",
-   "version": "0.3.0",
+   "version": "0.5.0",
    "status": "playable",
-   "blurb": "Tow the pod out of the caves past missile turrets. A modern take on Thrust.",
+   "blurb": "Fly into the caves, take the pod, get out. Missiles that aim themselves, landing pads to save your place, and extra ships hidden up side passages.",
    "marquee": "repeating-linear-gradient(-45deg,#2a2a2a 0 14px,#3a3a3a 14px 28px)",
    "text": "#ffc21f",
    "glow": "#ff9a1f",
@@ -42,7 +42,7 @@
     "#ffc21f",
     "#2aa8e0"
    ],
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "id": "space-salvage"
   },
   {
@@ -89,21 +89,6 @@
    ],
    "updated": "2026-12-20",
    "id": "space-protector-test"
-  },
-  {
-   "name": "SPACE SALVAGE",
-   "version": "0.4.9 test",
-   "status": "test",
-   "blurb": "Test build: landing pads are checkpoints, extra ships are found up side passages, and the planet wraps round.",
-   "marquee": "linear-gradient(180deg,#0f3a40,#061a1e)",
-   "text": "#ffc21f",
-   "glow": "#5cbeb4",
-   "buttons": [
-    "#ffc21f",
-    "#2aa8e0"
-   ],
-   "updated": "2026-12-21",
-   "id": "space-salvage-test"
   },
   {
    "name": "PROSPECTOR CLASSIC",
