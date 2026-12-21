@@ -1,0 +1,14 @@
+{
+ "name": "PANIC STATION",
+ "version": "0.1.0 test",
+ "status": "test",
+ "blurb": "Dig, lure, fill. Knock the monsters down through the floors of a space station overrun. After Monsters and Space Panic.",
+ "marquee": "linear-gradient(135deg,#5a0f1e,#b0202e 50%,#3a1f72)",
+ "text": "#ffc21f",
+ "glow": "#ff4a3d",
+ "buttons": [
+  "#ffc21f",
+  "#2aa8e0"
+ ],
+ "updated": "2026-12-21"
+}
