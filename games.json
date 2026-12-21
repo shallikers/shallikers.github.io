@@ -62,9 +62,9 @@
   },
   {
    "name": "PROSPECTOR",
-   "version": "0.3.4-wip",
+   "version": "0.3.5-wip",
    "status": "test",
-   "blurb": "Test build: discovery cards, the bag stays open when drinking or reading, everything slides. Hold the phone upright.",
+   "blurb": "Test build: monolith obelisks, a picture for every weapon and armour, discovery cards, sliding. Hold the phone upright.",
    "marquee": "linear-gradient(135deg,#2b1606,#8f5d10 50%,#2b1606)",
    "text": "#ffd54a",
    "glow": "#ffa640",
