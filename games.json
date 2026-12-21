@@ -62,9 +62,9 @@
   },
   {
    "name": "PROSPECTOR",
-   "version": "0.4.0",
+   "version": "0.4.1",
    "status": "test",
-   "blurb": "Test build: the same as the main cabinet until new work starts. Hold the phone upright.",
+   "blurb": "Test build 0.4.1: monsters drawn as pictures. Options can switch back to letters. The 3D view is being built. Hold the phone upright.",
    "marquee": "linear-gradient(135deg,#2b1606,#8f5d10 50%,#2b1606)",
    "text": "#ffd54a",
    "glow": "#ffa640",
