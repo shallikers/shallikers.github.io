@@ -35,9 +35,9 @@
    "version": "0.5.0",
    "status": "playable",
    "blurb": "Fly into the caves, take the pod, get out. Missiles that aim themselves, landing pads to save your place, and extra ships hidden up side passages.",
-   "marquee": "repeating-linear-gradient(-45deg,#2a2a2a 0 14px,#3a3a3a 14px 28px)",
+   "marquee": "linear-gradient(180deg,#0f3a40,#061a1e)",
    "text": "#ffc21f",
-   "glow": "#ff9a1f",
+   "glow": "#5cbeb4",
    "buttons": [
     "#ffc21f",
     "#2aa8e0"
