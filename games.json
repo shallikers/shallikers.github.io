@@ -13,7 +13,8 @@
     "#8f78dc"
    ],
    "updated": "2026-12-20",
-   "id": "space-shards"
+   "id": "space-shards",
+   "picture": "4c2868bfb0"
   },
   {
    "name": "SPACE PROTECTOR",
@@ -28,7 +29,8 @@
     "#ff5b5b"
    ],
    "updated": "2026-12-20",
-   "id": "space-protector"
+   "id": "space-protector",
+   "picture": "1da15a2865"
   },
   {
    "name": "SPACE SALVAGE",
@@ -43,7 +45,8 @@
     "#2aa8e0"
    ],
    "updated": "2026-12-21",
-   "id": "space-salvage"
+   "id": "space-salvage",
+   "picture": "cd04ee322a"
   },
   {
    "name": "SPACE SALVAGE CLASSIC",
@@ -58,7 +61,8 @@
     "#2aa8e0"
    ],
    "updated": "2026-12-21",
-   "id": "space-salvage-classic"
+   "id": "space-salvage-classic",
+   "picture": "cd04ee322a"
   },
   {
    "name": "SPACE SALVAGE",
@@ -73,7 +77,8 @@
     "#2aa8e0"
    ],
    "updated": "2026-12-21",
-   "id": "space-salvage-test"
+   "id": "space-salvage-test",
+   "picture": "47374b507d"
   },
   {
    "name": "SPACE SALVAGE",
@@ -88,7 +93,8 @@
     "#2aa8e0"
    ],
    "updated": "2026-12-21",
-   "id": "space-salvage-test-b"
+   "id": "space-salvage-test-b",
+   "picture": "9bff53cb29"
   },
   {
    "name": "PROSPECTOR",
@@ -103,7 +109,8 @@
     "#7fffff"
    ],
    "updated": "2026-12-21",
-   "id": "prospector"
+   "id": "prospector",
+   "picture": "093bd12ea6"
   },
   {
    "name": "PROSPECTOR",
@@ -118,7 +125,8 @@
     "#7fffff"
    ],
    "updated": "2026-12-21",
-   "id": "prospector-test"
+   "id": "prospector-test",
+   "picture": "093bd12ea6"
   },
   {
    "name": "SPACE PROTECTOR",
@@ -133,7 +141,8 @@
     "#ff5b5b"
    ],
    "updated": "2026-12-20",
-   "id": "space-protector-test"
+   "id": "space-protector-test",
+   "picture": "1da15a2865"
   },
   {
    "name": "PROSPECTOR CLASSIC",
@@ -148,7 +157,8 @@
     "#7fffff"
    ],
    "updated": "2026-12-21",
-   "id": "prospector-classic"
+   "id": "prospector-classic",
+   "picture": "093bd12ea6"
   },
   {
    "name": "PANIC STATION",
@@ -163,7 +173,8 @@
     "#2aa8e0"
    ],
    "updated": "2026-12-21",
-   "id": "panic-station-test"
+   "id": "panic-station-test",
+   "picture": "1c9a405825"
   }
  ]
 }

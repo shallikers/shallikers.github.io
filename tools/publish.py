@@ -47,6 +47,12 @@ def rebuild_index(repo):
     for i in ids:
         meta = json.load(open(os.path.join(base, i, "game.json")))
         meta["id"] = i
+        # A stamp of the cabinet picture itself, so phones fetch it again whenever it changes,
+        # even when the version number does not.
+        picture = os.path.join(base, i, "cabinet.jpg")
+        if os.path.exists(picture):
+            import hashlib
+            meta["picture"] = hashlib.sha1(open(picture, "rb").read()).hexdigest()[:10]
         games.append(meta)
     with open(path, "w") as f:
         json.dump({"games": games}, f, indent=1)

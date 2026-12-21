@@ -99,7 +99,7 @@ const css=t=>String(t??"").replace(/[;{}<>"]/g,"");
 function cab(g){const dev=!["released","playable"].includes(g.status);const kind=g.status==="test"?"test":g.status==="broken"||g.status==="not ready"?"broken":"";const label=g.status==="test"?"TEST BUILD":g.status==="not ready"?"NOT READY":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE";return `<div class="wrap">
  <button class="cab" data-id="${esc(g.id)}" style="--mq:${css(g.marquee)};--m:${css(g.text)};--glow:${css(g.glow)}" aria-label="Play ${esc(g.name)}${dev?" ("+label.toLowerCase()+")":""}">
   <span class="marquee">${esc(g.name)}</span>
-  <span class="screen">${g.status==="broken"?'<img alt="">':`<img src="games/${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.version)}" alt="">`}${dev?`<span class="sticker ${kind}"><b>${label}</b></span>`:""}</span>
+  <span class="screen">${g.status==="broken"?'<img alt="">':`<img src="games/${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.picture||g.version)}" alt="">`}${dev?`<span class="sticker ${kind}"><b>${label}</b></span>`:""}</span>
   <span class="ver">${g.status==="broken"?esc(g.blurb):"v"+esc(g.version)}</span>
  </button></div>`}
 function draw(){const inTest=g=>g.status==="test"||g.status==="not ready";const main=games.filter(g=>!inTest(g)),test=games.filter(inTest).sort((a,b)=>main.findIndex(m=>m.id===a.id.replace(/-test$/,""))-main.findIndex(m=>m.id===b.id.replace(/-test$/,"")));row.innerHTML=main.map(cab).join("");$("testrow").innerHTML=test.map(cab).join("");$("divider").hidden=!test.length}
