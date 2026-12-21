@@ -1,0 +1,14 @@
+{
+ "name": "SPACE SALVAGE",
+ "version": "0.6.0 test",
+ "status": "test",
+ "blurb": "Test build A: a new planet layout on every visit, an end-of-planet tally and a minimap.",
+ "marquee": "linear-gradient(180deg,#0f3a40,#061a1e)",
+ "text": "#ffc21f",
+ "glow": "#5cbeb4",
+ "buttons": [
+  "#ffc21f",
+  "#2aa8e0"
+ ],
+ "updated": "2026-12-21"
+}
