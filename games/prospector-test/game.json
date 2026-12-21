@@ -1,8 +1,8 @@
 {
  "name": "PROSPECTOR",
- "version": "0.3.6-wip",
+ "version": "0.4.0",
  "status": "test",
- "blurb": "Test build: monolith obelisks, a picture for every weapon and armour, discovery cards, sliding. Hold the phone upright.",
+ "blurb": "Test build: the same as the main cabinet until new work starts. Hold the phone upright.",
  "marquee": "linear-gradient(135deg,#2b1606,#8f5d10 50%,#2b1606)",
  "text": "#ffd54a",
  "glow": "#ffa640",
@@ -10,5 +10,5 @@
   "#ffa640",
   "#7fffff"
  ],
- "updated": "2026-12-20"
+ "updated": "2026-12-21"
 }
