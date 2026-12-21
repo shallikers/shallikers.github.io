@@ -96,13 +96,13 @@ const $=i=>document.getElementById(i);
 const row=$("row"),player=$("player");let frame=null;
 const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const css=t=>String(t??"").replace(/[;{}<>"]/g,"");
-function cab(g){const dev=!["released","playable"].includes(g.status);const kind=g.status==="test"?"test":g.status==="broken"?"broken":"";const label=g.status==="test"?"TEST BUILD":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE";return `<div class="wrap">
+function cab(g){const dev=!["released","playable"].includes(g.status);const kind=g.status==="test"?"test":g.status==="broken"||g.status==="not ready"?"broken":"";const label=g.status==="test"?"TEST BUILD":g.status==="not ready"?"NOT READY":g.status==="broken"?"OUT OF ORDER":"INCOMPLETE";return `<div class="wrap">
  <button class="cab" data-id="${esc(g.id)}" style="--mq:${css(g.marquee)};--m:${css(g.text)};--glow:${css(g.glow)}" aria-label="Play ${esc(g.name)}${dev?" ("+label.toLowerCase()+")":""}">
   <span class="marquee">${esc(g.name)}</span>
   <span class="screen">${g.status==="broken"?'<img alt="">':`<img src="games/${esc(g.id)}/cabinet.jpg?v=${encodeURIComponent(g.version)}" alt="">`}${dev?`<span class="sticker ${kind}"><b>${label}</b></span>`:""}</span>
   <span class="ver">${g.status==="broken"?esc(g.blurb):"v"+esc(g.version)}</span>
  </button></div>`}
-function draw(){const main=games.filter(g=>g.status!=="test"),test=games.filter(g=>g.status==="test").sort((a,b)=>main.findIndex(m=>m.id===a.id.replace(/-test$/,""))-main.findIndex(m=>m.id===b.id.replace(/-test$/,"")));row.innerHTML=main.map(cab).join("");$("testrow").innerHTML=test.map(cab).join("");$("divider").hidden=!test.length}
+function draw(){const inTest=g=>g.status==="test"||g.status==="not ready";const main=games.filter(g=>!inTest(g)),test=games.filter(inTest).sort((a,b)=>main.findIndex(m=>m.id===a.id.replace(/-test$/,""))-main.findIndex(m=>m.id===b.id.replace(/-test$/,"")));row.innerHTML=main.map(cab).join("");$("testrow").innerHTML=test.map(cab).join("");$("divider").hidden=!test.length}
 function fit(){const rows=[row,$("testrow")].filter(r=>r.children.length);const ws=[...document.querySelectorAll(".wrap")];ws.forEach(w=>w.style.zoom="");if(!(innerWidth>innerHeight&&innerHeight<=520)||!ws.length)return;const gap=14,n=Math.max(...rows.map(r=>r.children.length)),h=ws[0].getBoundingClientRect().height,top=row.getBoundingClientRect().top,extra=rows.length>1?$("divider").getBoundingClientRect().height+40:0;const z=Math.min(1,(innerWidth-56-gap*(n-1))/(n*230),(innerHeight-top-12-extra)/(h*rows.length));ws.forEach(w=>w.style.zoom=z)}
 addEventListener("resize",fit);
 async function getJSON(url){let last;for(let i=0;i<4;i++){try{const r=await fetch(url+(url.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}catch(e){last=e;await new Promise(z=>setTimeout(z,300*(i+1)))}}throw last}
