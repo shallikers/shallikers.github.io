@@ -1,6 +1,6 @@
 {
   "name": "PROSPECTOR CLASSIC",
-  "version": "0.5.18-preview.4",
+  "version": "0.5.18",
   "status": "test",
   "blurb": "Test build: the whole snag list, plus a sure weapon on levels 1 and 2.",
   "marquee": "linear-gradient(135deg,#1a1208,#5c4512 50%,#1a1208)",
