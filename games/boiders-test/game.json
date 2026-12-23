@@ -1,0 +1,11 @@
+{
+ "name": "BOIDERS",
+ "version": "0.1.0 test",
+ "status": "test",
+ "blurb": "Test build: the flocking, exactly as it flew in 2020.",
+ "marquee": "linear-gradient(135deg,#3a0a18,#c0303a 50%,#4a1a80)",
+ "text": "#ffc21f",
+ "glow": "#f0705a",
+ "buttons": ["#ffc21f", "#5fe8ff"],
+ "updated": "2026-12-23"
+}
