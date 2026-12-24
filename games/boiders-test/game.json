@@ -1,11 +1,14 @@
 {
  "name": "BOIDERS",
- "version": "0.1.0 test",
+ "version": "0.2.0 test",
  "status": "test",
- "blurb": "Test build: the flocking, exactly as it flew in 2020.",
+ "blurb": "Test build: scatter pulse, shield, sound, title screen, and three ranges of mountains.",
  "marquee": "linear-gradient(135deg,#3a0a18,#c0303a 50%,#4a1a80)",
  "text": "#ffc21f",
  "glow": "#f0705a",
- "buttons": ["#ffc21f", "#5fe8ff"],
- "updated": "2026-12-23"
+ "buttons": [
+  "#ffc21f",
+  "#5fe8ff"
+ ],
+ "updated": "2026-12-24"
 }
