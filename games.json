@@ -178,9 +178,9 @@
   },
   {
    "name": "BOIDERS",
-   "version": "0.2.1 test",
+   "version": "0.3.0 test",
    "status": "test",
-   "blurb": "Test build: five-missile pulse and a slower shield.",
+   "blurb": "The same as the main cabinet, until the next test build.",
    "marquee": "linear-gradient(135deg,#3a0a18,#c0303a 50%,#4a1a80)",
    "text": "#ffc21f",
    "glow": "#f0705a",
@@ -190,7 +190,23 @@
    ],
    "updated": "2026-12-24",
    "id": "boiders-test",
-   "picture": "e180c96dfd"
+   "picture": "0cebc0be04"
+  },
+  {
+   "name": "BOIDERS",
+   "version": "0.3.0",
+   "status": "in development",
+   "blurb": "Ninety ships that flock like birds. One small base, and a sky to clear.",
+   "marquee": "linear-gradient(135deg,#3a0a18,#c0303a 50%,#4a1a80)",
+   "text": "#ffc21f",
+   "glow": "#f0705a",
+   "buttons": [
+    "#ffc21f",
+    "#5fe8ff"
+   ],
+   "updated": "2026-12-24",
+   "id": "boiders",
+   "picture": "0cebc0be04"
   }
  ]
 }

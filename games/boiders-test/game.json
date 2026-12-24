@@ -1,8 +1,8 @@
 {
  "name": "BOIDERS",
- "version": "0.2.1 test",
+ "version": "0.3.0 test",
  "status": "test",
- "blurb": "Test build: five-missile pulse and a slower shield.",
+ "blurb": "The same as the main cabinet, until the next test build.",
  "marquee": "linear-gradient(135deg,#3a0a18,#c0303a 50%,#4a1a80)",
  "text": "#ffc21f",
  "glow": "#f0705a",

@@ -1,0 +1,14 @@
+{
+ "name": "BOIDERS",
+ "version": "0.3.0",
+ "status": "in development",
+ "blurb": "Ninety ships that flock like birds. One small base, and a sky to clear.",
+ "marquee": "linear-gradient(135deg,#3a0a18,#c0303a 50%,#4a1a80)",
+ "text": "#ffc21f",
+ "glow": "#f0705a",
+ "buttons": [
+  "#ffc21f",
+  "#5fe8ff"
+ ],
+ "updated": "2026-12-24"
+}
