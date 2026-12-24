@@ -178,9 +178,9 @@
   },
   {
    "name": "BOIDERS",
-   "version": "0.2.0 test",
+   "version": "0.2.1 test",
    "status": "test",
-   "blurb": "Test build: scatter pulse, shield, sound, title screen, and three ranges of mountains.",
+   "blurb": "Test build: five-missile pulse and a slower shield.",
    "marquee": "linear-gradient(135deg,#3a0a18,#c0303a 50%,#4a1a80)",
    "text": "#ffc21f",
    "glow": "#f0705a",
