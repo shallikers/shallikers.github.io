@@ -207,6 +207,22 @@
    "updated": "2026-12-24",
    "id": "boiders",
    "picture": "0cebc0be04"
+  },
+  {
+   "name": "BOIDERS 2019",
+   "version": "0.1.0 test",
+   "status": "test",
+   "blurb": "The first Boiders, from 2019. White, green and yellow ships, played with the phone upright.",
+   "marquee": "linear-gradient(135deg,#06122e,#1a4a8a 50%,#1a7b30)",
+   "text": "#ffc21f",
+   "glow": "#7cc576",
+   "buttons": [
+    "#ffc21f",
+    "#7cc576"
+   ],
+   "updated": "2026-12-24",
+   "id": "boiders-2019-test",
+   "picture": "6e9c106f34"
   }
  ]
 }
