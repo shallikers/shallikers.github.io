@@ -210,7 +210,7 @@
   },
   {
    "name": "BOIDS",
-   "version": "0.2.0 test",
+   "version": "0.2.1 test",
    "status": "test",
    "blurb": "Deep space, played upright. Three kinds of boid, and rockets that lock on.",
    "marquee": "linear-gradient(135deg,#06122e,#1a4a8a 50%,#1a7b30)",
