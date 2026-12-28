@@ -1,0 +1,14 @@
+{
+ "name": "BOIDS",
+ "version": "0.3.0",
+ "status": "playable",
+ "blurb": "Three kinds of boid that flock over four worlds. Your rockets lock on.",
+ "marquee": "linear-gradient(135deg,#06122e,#1a4a8a 50%,#1a7b30)",
+ "text": "#ffc21f",
+ "glow": "#5fb8ff",
+ "buttons": [
+  "#ffc21f",
+  "#7cc576"
+ ],
+ "updated": "2026-12-28"
+}

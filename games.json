@@ -210,9 +210,9 @@
   },
   {
    "name": "BOIDS",
-   "version": "0.2.1 test",
+   "version": "0.3.0 test",
    "status": "test",
-   "blurb": "Deep space, played upright. Three kinds of boid, and rockets that lock on.",
+   "blurb": "The same as the main cabinet, until the next test build.",
    "marquee": "linear-gradient(135deg,#06122e,#1a4a8a 50%,#1a7b30)",
    "text": "#ffc21f",
    "glow": "#5fb8ff",
@@ -220,8 +220,24 @@
     "#ffc21f",
     "#7cc576"
    ],
-   "updated": "2026-12-25",
+   "updated": "2026-12-28",
    "id": "boids-test",
+   "picture": "d35539c0e7"
+  },
+  {
+   "name": "BOIDS",
+   "version": "0.3.0",
+   "status": "playable",
+   "blurb": "Three kinds of boid that flock over four worlds. Your rockets lock on.",
+   "marquee": "linear-gradient(135deg,#06122e,#1a4a8a 50%,#1a7b30)",
+   "text": "#ffc21f",
+   "glow": "#5fb8ff",
+   "buttons": [
+    "#ffc21f",
+    "#7cc576"
+   ],
+   "updated": "2026-12-28",
+   "id": "boids",
    "picture": "d35539c0e7"
   }
  ]
