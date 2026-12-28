@@ -1,8 +1,8 @@
 {
  "name": "BOIDS",
- "version": "0.3.0 test",
+ "version": "0.4.0 test",
  "status": "test",
- "blurb": "The same as the main cabinet, until the next test build.",
+ "blurb": "Test build: three pieces of music to choose from in the options, and the credits.",
  "marquee": "linear-gradient(135deg,#06122e,#1a4a8a 50%,#1a7b30)",
  "text": "#ffc21f",
  "glow": "#5fb8ff",
